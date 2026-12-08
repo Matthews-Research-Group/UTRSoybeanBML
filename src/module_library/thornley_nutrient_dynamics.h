@@ -100,9 +100,6 @@ double hill_reaction_rate(
     double max_reaction_rate,
     double concentration_at_half_max);
 
-// Define some constants used by the models
-double const hill_coefficient = 2;
-
 double senescence_logistic_fraction(
     double DVI,
     double max_senescence_fraction,

@@ -39,7 +39,8 @@
  * 
  * rate = max_rate / (1 + (km / [substrate_carbon])^n),
  * 
- * where `n` is the Hill coefficient (usually 1 or 2), `[substrate_carbon]` is the
+ * where `n` is the Hill coefficient (`utilization_hill_coefficient`; 2 in the
+ * UTR-Soybean-BioCro model), `[substrate_carbon]` is the
  * concentration of substrate carbon in the organ, and `km` is the value of
  * `[substrate_carbon]` that produces a rate at half of the maximum value.
  * 
@@ -93,6 +94,7 @@ class thornley_utilization_calculator : public direct_module
     std::vector<double const*> const senescence_reuse_factor_ips;
     
     // References to input parameters
+    double const& utilization_hill_coefficient;
     double const& Pod_start_dvi;
     double const& stop_growth_dvi;
     double const& DVI;

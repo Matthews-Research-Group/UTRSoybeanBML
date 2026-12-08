@@ -10,7 +10,6 @@ using thornley_nutrient_dynamics::generate_multi_organ_quantity_names;
 using thornley_nutrient_dynamics::generate_pairwise_names;
 using thornley_nutrient_dynamics::get_multi_organ_ips;
 using thornley_nutrient_dynamics::get_multi_organ_ops;
-using thornley_nutrient_dynamics::hill_coefficient;
 using thornley_nutrient_dynamics::hill_reaction_rate;
 using thornley_nutrient_dynamics::senescence_logistic_fraction;
 using thornley_nutrient_dynamics::organ;
@@ -39,6 +38,7 @@ thornley_utilization_calculator::thornley_utilization_calculator(
       senescence_reuse_factor_ips(get_multi_organ_ips(input_quantities, organs, "senescence_reuse_factor")),
 
       // Get references to input parameters
+      utilization_hill_coefficient(get_input(input_quantities, "utilization_hill_coefficient")),
       Pod_start_dvi(get_input(input_quantities, "Pod_start_dvi")),
       stop_growth_dvi(get_input(input_quantities, "stop_growth_dvi")),
       DVI(get_input(input_quantities, "DVI")), // any difference from {}?
@@ -68,6 +68,7 @@ std::vector<std::string> thornley_utilization_calculator::get_inputs(std::vector
 
     // Append the organ names as prefixes
     std::vector<std::string> inputs = generate_multi_organ_quantity_names(organs, quantities_for_each_organ);  
+    inputs.push_back("utilization_hill_coefficient");  // dimensionless
     inputs.push_back("Pod_start_dvi");
     inputs.push_back("stop_growth_dvi");
     inputs.push_back("DVI");  
@@ -100,7 +101,7 @@ void thornley_utilization_calculator::do_multi_organ_operation() const
         double substrate_senescence_rate;
         double utilization_rate_per_m2 = structural_C_per_m2 * hill_reaction_rate(
             substrate_C_concentration, // [dimensionless]
-            hill_coefficient,
+            utilization_hill_coefficient,
             *utilization_rate_constant_ips[i],
             *utilization_km_ips[i]);  // mol / m2 / hr
 
